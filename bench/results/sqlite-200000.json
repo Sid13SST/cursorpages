@@ -1,0 +1,127 @@
+{
+  "database": "sqlite",
+  "database_version": "3.55.0",
+  "django": "6.1.4",
+  "python": "3.13.18",
+  "rows": 200000,
+  "distinct_created": 200,
+  "per_page": 50,
+  "repeats": 5,
+  "ordering": [
+    "-created",
+    "-id"
+  ],
+  "measurements": [
+    {
+      "position": "first",
+      "page": 1,
+      "method": "Paginator",
+      "median_ms": 1.85,
+      "plans": [
+        "4 0 0 SCAN bench_event USING COVERING INDEX event_created_id",
+        "5 0 199 SCAN bench_event USING INDEX event_created_id"
+      ]
+    },
+    {
+      "position": "first",
+      "page": 1,
+      "method": "CursorPaginator (row)",
+      "median_ms": 0.454,
+      "plans": [
+        "5 0 199 SCAN bench_event USING INDEX event_created_id"
+      ]
+    },
+    {
+      "position": "first",
+      "page": 1,
+      "method": "CursorPaginator (or)",
+      "median_ms": 0.423,
+      "plans": [
+        "5 0 199 SCAN bench_event USING INDEX event_created_id"
+      ]
+    },
+    {
+      "position": "first",
+      "page": 1,
+      "method": "count() alone",
+      "median_ms": 1.436,
+      "plans": [
+        "4 0 0 SCAN bench_event USING COVERING INDEX event_created_id"
+      ]
+    },
+    {
+      "position": "middle",
+      "page": 2000,
+      "method": "Paginator",
+      "median_ms": 3.968,
+      "plans": [
+        "4 0 0 SCAN bench_event USING COVERING INDEX event_created_id",
+        "8 0 199 SCAN bench_event USING INDEX event_created_id"
+      ]
+    },
+    {
+      "position": "middle",
+      "page": 2000,
+      "method": "CursorPaginator (row)",
+      "median_ms": 0.707,
+      "plans": [
+        "5 0 179 SEARCH bench_event USING INDEX event_created_id (created<?)"
+      ]
+    },
+    {
+      "position": "middle",
+      "page": 2000,
+      "method": "CursorPaginator (or)",
+      "median_ms": 0.815,
+      "plans": [
+        "5 0 179 SEARCH bench_event USING INDEX event_created_id (created<?)"
+      ]
+    },
+    {
+      "position": "middle",
+      "page": 2000,
+      "method": "count() alone",
+      "median_ms": 1.51,
+      "plans": [
+        "4 0 0 SCAN bench_event USING COVERING INDEX event_created_id"
+      ]
+    },
+    {
+      "position": "last",
+      "page": 4000,
+      "method": "Paginator",
+      "median_ms": 6.42,
+      "plans": [
+        "4 0 0 SCAN bench_event USING COVERING INDEX event_created_id",
+        "8 0 199 SCAN bench_event USING INDEX event_created_id"
+      ]
+    },
+    {
+      "position": "last",
+      "page": 4000,
+      "method": "CursorPaginator (row)",
+      "median_ms": 0.87,
+      "plans": [
+        "5 0 179 SEARCH bench_event USING INDEX event_created_id (created<?)"
+      ]
+    },
+    {
+      "position": "last",
+      "page": 4000,
+      "method": "CursorPaginator (or)",
+      "median_ms": 1.037,
+      "plans": [
+        "5 0 179 SEARCH bench_event USING INDEX event_created_id (created<?)"
+      ]
+    },
+    {
+      "position": "last",
+      "page": 4000,
+      "method": "count() alone",
+      "median_ms": 1.462,
+      "plans": [
+        "4 0 0 SCAN bench_event USING COVERING INDEX event_created_id"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "database": "postgresql",
+  "database_version": "16.16",
+  "django": "6.1.4",
+  "python": "3.13.18",
+  "rows": 1000000,
+  "distinct_created": 200,
+  "per_page": 50,
+  "repeats": 5,
+  "ordering": [
+    "-created",
+    "-id"
+  ],
+  "measurements": [
+    {
+      "position": "first",
+      "page": 1,
+      "method": "Paginator",
+      "median_ms": 30.714,
+      "plans": [
+        "Finalize Aggregate  (cost=22188.97..22188.98 rows=1 width=8) (actual time=49.351..51.939 rows=1 loops=1)\n  Buffers: shared hit=2738\n  ->  Gather  (cost=22188.76..22188.97 rows=2 width=8) (actual time=49.226..51.931 rows=3 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=2738\n        ->  Partial Aggregate  (cost=21188.76..21188.77 rows=1 width=8) (actual time=47.078..47.079 rows=1 loops=3)\n              Buffers: shared hit=2738\n              ->  Parallel Index Only Scan using bench_event_pkey on bench_event  (cost=0.42..20147.09 rows=416667 width=0) (actual time=0.026..29.274 rows=333333 loops=3)\n                    Heap Fetches: 0\n                    Buffers: shared hit=2738\nPlanning Time: 0.070 ms\nExecution Time: 51.969 ms",
+        "Limit  (cost=0.42..5.89 rows=50 width=124) (actual time=0.007..0.026 rows=50 loops=1)\n  Buffers: shared hit=48\n  ->  Index Scan Backward using event_created_id on bench_event  (cost=0.42..109256.40 rows=1000000 width=124) (actual time=0.007..0.021 rows=50 loops=1)\n        Buffers: shared hit=48\nPlanning Time: 0.028 ms\nExecution Time: 0.034 ms"
+      ]
+    },
+    {
+      "position": "first",
+      "page": 1,
+      "method": "CursorPaginator (row)",
+      "median_ms": 0.745,
+      "plans": [
+        "Limit  (cost=0.42..6.00 rows=51 width=124) (actual time=0.012..0.047 rows=51 loops=1)\n  Buffers: shared hit=49\n  ->  Index Scan Backward using event_created_id on bench_event  (cost=0.42..109256.40 rows=1000000 width=124) (actual time=0.011..0.043 rows=51 loops=1)\n        Buffers: shared hit=49\nPlanning Time: 0.048 ms\nExecution Time: 0.057 ms"
+      ]
+    },
+    {
+      "position": "first",
+      "page": 1,
+      "method": "CursorPaginator (or)",
+      "median_ms": 0.696,
+      "plans": [
+        "Limit  (cost=0.42..6.00 rows=51 width=124) (actual time=0.012..0.046 rows=51 loops=1)\n  Buffers: shared hit=49\n  ->  Index Scan Backward using event_created_id on bench_event  (cost=0.42..109256.40 rows=1000000 width=124) (actual time=0.011..0.039 rows=51 loops=1)\n        Buffers: shared hit=49\nPlanning Time: 0.050 ms\nExecution Time: 0.057 ms"
+      ]
+    },
+    {
+      "position": "first",
+      "page": 1,
+      "method": "count() alone",
+      "median_ms": 32.244,
+      "plans": [
+        "Finalize Aggregate  (cost=22188.97..22188.98 rows=1 width=8) (actual time=49.351..51.939 rows=1 loops=1)\n  Buffers: shared hit=2738\n  ->  Gather  (cost=22188.76..22188.97 rows=2 width=8) (actual time=49.226..51.931 rows=3 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=2738\n        ->  Partial Aggregate  (cost=21188.76..21188.77 rows=1 width=8) (actual time=47.078..47.079 rows=1 loops=3)\n              Buffers: shared hit=2738\n              ->  Parallel Index Only Scan using bench_event_pkey on bench_event  (cost=0.42..20147.09 rows=416667 width=0) (actual time=0.026..29.274 rows=333333 loops=3)\n                    Heap Fetches: 0\n                    Buffers: shared hit=2738\nPlanning Time: 0.070 ms\nExecution Time: 51.969 ms"
+      ]
+    },
+    {
+      "position": "middle",
+      "page": 10000,
+      "method": "Paginator",
+      "median_ms": 481.012,
+      "plans": [
+        "Finalize Aggregate  (cost=22188.97..22188.98 rows=1 width=8) (actual time=50.486..53.130 rows=1 loops=1)\n  Buffers: shared hit=2738\n  ->  Gather  (cost=22188.76..22188.97 rows=2 width=8) (actual time=50.385..53.121 rows=3 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=2738\n        ->  Partial Aggregate  (cost=21188.76..21188.77 rows=1 width=8) (actual time=48.534..48.535 rows=1 loops=3)\n              Buffers: shared hit=2738\n              ->  Parallel Index Only Scan using bench_event_pkey on bench_event  (cost=0.42..20147.09 rows=416667 width=0) (actual time=0.036..31.059 rows=333333 loops=3)\n                    Heap Fetches: 0\n                    Buffers: shared hit=2738\nPlanning Time: 0.067 ms\nExecution Time: 53.158 ms",
+        "Limit  (cost=54622.95..54628.41 rows=50 width=124) (actual time=475.957..476.005 rows=50 loops=1)\n  Buffers: shared hit=362789 read=83258\n  ->  Index Scan Backward using event_created_id on bench_event  (cost=0.42..109256.40 rows=1000000 width=124) (actual time=0.025..454.034 rows=500000 loops=1)\n        Buffers: shared hit=362789 read=83258\nPlanning Time: 0.076 ms\nExecution Time: 476.025 ms"
+      ]
+    },
+    {
+      "position": "middle",
+      "page": 10000,
+      "method": "CursorPaginator (row)",
+      "median_ms": 1.027,
+      "plans": [
+        "Limit  (cost=0.42..10.23 rows=51 width=124) (actual time=0.008..0.023 rows=51 loops=1)\n  Buffers: shared hit=49\n  ->  Index Scan Backward using event_created_id on bench_event  (cost=0.42..93949.75 rows=488763 width=124) (actual time=0.007..0.019 rows=51 loops=1)\n        Index Cond: (ROW(created, id) < ROW('2026-01-05 03:00:00+00'::timestamp with time zone, 989595))\n        Buffers: shared hit=49\nPlanning Time: 0.031 ms\nExecution Time: 0.032 ms"
+      ]
+    },
+    {
+      "position": "middle",
+      "page": 10000,
+      "method": "CursorPaginator (or)",
+      "median_ms": 1.316,
+      "plans": [
+        "Limit  (cost=0.42..20.99 rows=51 width=124) (actual time=0.016..0.034 rows=51 loops=1)\n  Buffers: shared hit=93\n  ->  Index Scan Backward using event_created_id on bench_event  (cost=0.42..97828.15 rows=242572 width=124) (actual time=0.016..0.030 rows=51 loops=1)\n        Index Cond: (created <= '2026-01-05 03:00:00+00'::timestamp with time zone)\n        Filter: ((created < '2026-01-05 03:00:00+00'::timestamp with time zone) OR ((created = '2026-01-05 03:00:00+00'::timestamp with time zone) AND (id < 989595)))\n        Rows Removed by Filter: 51\n        Buffers: shared hit=93\nPlanning:\n  Buffers: shared hit=4\nPlanning Time: 0.059 ms\nExecution Time: 0.043 ms"
+      ]
+    },
+    {
+      "position": "middle",
+      "page": 10000,
+      "method": "count() alone",
+      "median_ms": 27.664,
+      "plans": [
+        "Finalize Aggregate  (cost=22188.97..22188.98 rows=1 width=8) (actual time=50.486..53.130 rows=1 loops=1)\n  Buffers: shared hit=2738\n  ->  Gather  (cost=22188.76..22188.97 rows=2 width=8) (actual time=50.385..53.121 rows=3 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=2738\n        ->  Partial Aggregate  (cost=21188.76..21188.77 rows=1 width=8) (actual time=48.534..48.535 rows=1 loops=3)\n              Buffers: shared hit=2738\n              ->  Parallel Index Only Scan using bench_event_pkey on bench_event  (cost=0.42..20147.09 rows=416667 width=0) (actual time=0.036..31.059 rows=333333 loops=3)\n                    Heap Fetches: 0\n                    Buffers: shared hit=2738\nPlanning Time: 0.067 ms\nExecution Time: 53.158 ms"
+      ]
+    },
+    {
+      "position": "last",
+      "page": 20000,
+      "method": "Paginator",
+      "median_ms": 885.77,
+      "plans": [
+        "Finalize Aggregate  (cost=22188.97..22188.98 rows=1 width=8) (actual time=51.244..54.658 rows=1 loops=1)\n  Buffers: shared hit=2738\n  ->  Gather  (cost=22188.76..22188.97 rows=2 width=8) (actual time=51.165..54.636 rows=3 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=2738\n        ->  Partial Aggregate  (cost=21188.76..21188.77 rows=1 width=8) (actual time=43.162..43.163 rows=1 loops=3)\n              Buffers: shared hit=2738\n              ->  Parallel Index Only Scan using bench_event_pkey on bench_event  (cost=0.42..20147.09 rows=416667 width=0) (actual time=0.020..27.395 rows=333333 loops=3)\n                    Heap Fetches: 0\n                    Buffers: shared hit=2738\nPlanning Time: 0.068 ms\nExecution Time: 54.680 ms",
+        "Limit  (cost=109250.94..109256.40 rows=50 width=124) (actual time=905.475..905.523 rows=50 loops=1)\n  Buffers: shared hit=724921 read=166523\n  ->  Index Scan Backward using event_created_id on bench_event  (cost=0.42..109256.40 rows=1000000 width=124) (actual time=0.027..866.150 rows=1000000 loops=1)\n        Buffers: shared hit=724921 read=166523\nPlanning Time: 0.073 ms\nJIT:\n  Functions: 2\n  Options: Inlining false, Optimization false, Expressions true, Deforming true\n  Timing: Generation 0.115 ms, Inlining 0.000 ms, Optimization 0.115 ms, Emission 0.898 ms, Total 1.128 ms\nExecution Time: 905.706 ms"
+      ]
+    },
+    {
+      "position": "last",
+      "page": 20000,
+      "method": "CursorPaginator (row)",
+      "median_ms": 1.044,
+      "plans": [
+        "Limit  (cost=0.42..8.44 rows=1 width=124) (actual time=0.005..0.020 rows=50 loops=1)\n  Buffers: shared hit=47\n  ->  Index Scan Backward using event_created_id on bench_event  (cost=0.42..8.44 rows=1 width=124) (actual time=0.004..0.016 rows=50 loops=1)\n        Index Cond: (ROW(created, id) < ROW('2026-01-01 00:00:00+00'::timestamp with time zone, 9420))\n        Buffers: shared hit=47\nPlanning:\n  Buffers: shared hit=4\nPlanning Time: 0.048 ms\nExecution Time: 0.028 ms"
+      ]
+    },
+    {
+      "position": "last",
+      "page": 20000,
+      "method": "CursorPaginator (or)",
+      "median_ms": 1.319,
+      "plans": [
+        "Limit  (cost=12.90..12.91 rows=1 width=124) (actual time=0.058..0.065 rows=50 loops=1)\n  Buffers: shared hit=49\n  ->  Sort  (cost=12.90..12.91 rows=1 width=124) (actual time=0.058..0.061 rows=50 loops=1)\n        Sort Key: created DESC, id DESC\n        Sort Method: quicksort  Memory: 37kB\n        Buffers: shared hit=49\n        ->  Bitmap Heap Scan on bench_event  (cost=8.87..12.89 rows=1 width=124) (actual time=0.012..0.033 rows=50 loops=1)\n              Recheck Cond: (((created < '2026-01-01 00:00:00+00'::timestamp with time zone) AND (created <= '2026-01-01 00:00:00+00'::timestamp with time zone)) OR ((created = '2026-01-01 00:00:00+00'::timestamp with time zone) AND (created <= '2026-01-01 00:00:00+00'::timestamp with time zone) AND (id < 9420)))\n              Heap Blocks: exact=43\n              Buffers: shared hit=49\n              ->  BitmapOr  (cost=8.87..8.87 rows=1 width=0) (actual time=0.007..0.007 rows=0 loops=1)\n                    Buffers: shared hit=6\n                    ->  Bitmap Index Scan on event_created_id  (cost=0.00..4.43 rows=1 width=0) (actual time=0.001..0.001 rows=0 loops=1)\n                          Index Cond: ((created < '2026-01-01 00:00:00+00'::timestamp with time zone) AND (created <= '2026-01-01 00:00:00+00'::timestamp with time zone))\n                          Buffers: shared hit=3\n                    ->  Bitmap Index Scan on event_created_id  (cost=0.00..4.44 rows=1 width=0) (actual time=0.005..0.005 rows=50 loops=1)\n                          Index Cond: ((created = '2026-01-01 00:00:00+00'::timestamp with time zone) AND (created <= '2026-01-01 00:00:00+00'::timestamp with time zone) AND (id < 9420))\n                          Buffers: shared hit=3\nPlanning:\n  Buffers: shared hit=12\nPlanning Time: 0.080 ms\nExecution Time: 0.104 ms"
+      ]
+    },
+    {
+      "position": "last",
+      "page": 20000,
+      "method": "count() alone",
+      "median_ms": 35.742,
+      "plans": [
+        "Finalize Aggregate  (cost=22188.97..22188.98 rows=1 width=8) (actual time=51.244..54.658 rows=1 loops=1)\n  Buffers: shared hit=2738\n  ->  Gather  (cost=22188.76..22188.97 rows=2 width=8) (actual time=51.165..54.636 rows=3 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=2738\n        ->  Partial Aggregate  (cost=21188.76..21188.77 rows=1 width=8) (actual time=43.162..43.163 rows=1 loops=3)\n              Buffers: shared hit=2738\n              ->  Parallel Index Only Scan using bench_event_pkey on bench_event  (cost=0.42..20147.09 rows=416667 width=0) (actual time=0.020..27.395 rows=333333 loops=3)\n                    Heap Fetches: 0\n                    Buffers: shared hit=2738\nPlanning Time: 0.068 ms\nExecution Time: 54.680 ms"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Events</title>
+</head>
+<body>
+  <h1>Events</h1>
+  <table>
+    <thead><tr><th>ID</th><th>Created</th><th>Kind</th></tr></thead>
+    <tbody>
+    {% for event in page %}
+      <tr><td>{{ event.pk }}</td><td>{{ event.created|date:"c" }}</td><td>{{ event.kind }}</td></tr>
+    {% empty %}
+      <tr><td colspan="3">No events here.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <nav>
+    {% if page.has_previous %}<a rel="prev" href="?before={{ page.previous_cursor }}">Previous</a>{% endif %}
+    {% if page.has_next %}<a rel="next" href="?after={{ page.next_cursor }}">Next</a>{% endif %}
+  </nav>
+</body>
+</html>
